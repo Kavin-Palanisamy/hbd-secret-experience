@@ -13,9 +13,211 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;800;900&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&family=Alex+Brush&display=swap" rel="stylesheet">
   </head>
-  <body class="bg-black text-white antialiased overflow-x-hidden selection:bg-amber-500/20 selection:text-amber-200">
+  <body class="bg-black text-white antialiased overflow-x-clip selection:bg-amber-500/20 selection:text-amber-200">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
+
+    <!-- Realistic Tap-to-Celebrate Confetti -->
+    <script>
+      (function () {
+        if (typeof window === 'undefined') return;
+
+        var mql = window.matchMedia('(prefers-reduced-motion: reduce)');
+        if (mql.matches) return;
+
+        var canvas = document.createElement('canvas');
+        var ctx = canvas.getContext('2d');
+        canvas.style.cssText =
+          'position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:99999;';
+        document.body.appendChild(canvas);
+
+        var dpr = Math.min(window.devicePixelRatio || 1, 2);
+        var width = 0;
+        var height = 0;
+
+        function resize() {
+          dpr = Math.min(window.devicePixelRatio || 1, 2);
+          width = window.innerWidth;
+          height = window.innerHeight;
+          canvas.width = Math.round(width * dpr);
+          canvas.height = Math.round(height * dpr);
+        }
+        resize();
+        window.addEventListener('resize', resize, { passive: true });
+
+        var particles = [];
+        var MAX_PARTICLES = 600;
+        var animId = null;
+        var lastTime = 0;
+
+        var COLORS = [
+          { r: 236, g: 72, b: 153 }, // pink
+          { r: 168, g: 85, b: 247 }, // purple
+          { r: 234, g: 179, b: 8 },  // gold
+          { r: 20, g: 184, b: 166 }, // teal
+          { r: 239, g: 68, b: 68 },  // red
+          { r: 59, g: 130, b: 246 }, // blue
+          { r: 250, g: 204, b: 21 }, // yellow
+        ];
+
+        function spawnBurst(x, y) {
+          if (mql.matches) return;
+          var count = 40 + Math.floor(Math.random() * 21); // 40-60 pieces
+
+          for (var i = 0; i < count; i++) {
+            if (particles.length >= MAX_PARTICLES) {
+              particles.shift();
+            }
+
+            var color = COLORS[Math.floor(Math.random() * COLORS.length)];
+            var isSparkle = Math.random() < 0.15;
+            var type;
+            if (isSparkle) {
+              type = 'sparkle';
+            } else {
+              var r = Math.random();
+              type = r < 0.55 ? 'rect' : r < 0.82 ? 'streamer' : 'circle';
+            }
+
+            var angle = -Math.PI / 2 + (Math.random() - 0.5) * (Math.PI * 0.85);
+            var speed = isSparkle
+              ? 120 + Math.random() * 300
+              : 240 + Math.random() * 440;
+            var lifetime = isSparkle
+              ? 0.6 + Math.random() * 0.4
+              : 2.0 + Math.random() * 1.5;
+
+            particles.push({
+              x: x,
+              y: y,
+              vx: Math.cos(angle) * speed,
+              vy: Math.sin(angle) * speed,
+              drag: isSparkle ? 0.90 : 0.92 + Math.random() * 0.04,
+              gravity: isSparkle ? 180 : 420 + Math.random() * 220,
+              color: color,
+              type: type,
+              size: isSparkle
+                ? 2 + Math.random() * 2
+                : type === 'streamer'
+                ? 14 + Math.random() * 12
+                : 7 + Math.random() * 5,
+              aspect: type === 'streamer' ? 0.22 : 0.4 + Math.random() * 0.35,
+              rot: Math.random() * Math.PI * 2,
+              rotSpeed: (Math.random() - 0.5) * 14,
+              flip: Math.random() * Math.PI * 2,
+              flipSpeed: (Math.random() - 0.5) * 12,
+              swayPhase: Math.random() * Math.PI * 2,
+              swaySpeed: 3 + Math.random() * 4,
+              swayAmp: 25 + Math.random() * 40,
+              age: 0,
+              lifetime: lifetime,
+            });
+          }
+
+          if (!animId) {
+            lastTime = performance.now();
+            animId = requestAnimationFrame(loop);
+          }
+        }
+
+        function loop(now) {
+          var dt = Math.min((now - lastTime) / 1000, 0.1);
+          lastTime = now;
+
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          ctx.save();
+          ctx.scale(dpr, dpr);
+
+          for (var i = particles.length - 1; i >= 0; i--) {
+            var p = particles[i];
+            p.age += dt;
+
+            if (p.age >= p.lifetime) {
+              particles.splice(i, 1);
+              continue;
+            }
+
+            p.vx *= Math.pow(p.drag, dt * 60);
+            p.vy = (p.vy + p.gravity * dt) * Math.pow(p.drag, dt * 60);
+            p.swayPhase += p.swaySpeed * dt;
+            p.x += (p.vx + Math.sin(p.swayPhase) * p.swayAmp) * dt;
+            p.y += p.vy * dt;
+
+            p.rot += p.rotSpeed * dt;
+            p.flip += p.flipSpeed * dt;
+
+            var progress = p.age / p.lifetime;
+            var alpha = progress > 0.8 ? 1 - (progress - 0.8) / 0.2 : 1;
+            if (alpha <= 0) {
+              particles.splice(i, 1);
+              continue;
+            }
+
+            ctx.save();
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.rot);
+
+            if (p.type === 'sparkle') {
+              ctx.globalAlpha = alpha;
+              ctx.fillStyle =
+                'rgba(' +
+                p.color.r +
+                ',' +
+                p.color.g +
+                ',' +
+                p.color.b +
+                ',' +
+                alpha +
+                ')';
+              ctx.beginPath();
+              ctx.arc(0, 0, p.size, 0, Math.PI * 2);
+              ctx.fill();
+            } else {
+              var flipScale = Math.cos(p.flip);
+              ctx.scale(1, flipScale);
+
+              var shade = flipScale < 0 ? 0.75 : 1.0;
+              var r = Math.round(p.color.r * shade);
+              var g = Math.round(p.color.g * shade);
+              var b = Math.round(p.color.b * shade);
+
+              ctx.globalAlpha = alpha;
+              ctx.fillStyle = 'rgb(' + r + ',' + g + ',' + b + ')';
+
+              var w = p.size;
+              var h = p.size * p.aspect;
+
+              if (p.type === 'circle') {
+                ctx.beginPath();
+                ctx.ellipse(0, 0, w / 2, Math.max(0.5, h / 2), 0, 0, Math.PI * 2);
+                ctx.fill();
+              } else {
+                ctx.fillRect(-w / 2, -h / 2, w, Math.max(1, h));
+              }
+            }
+
+            ctx.restore();
+          }
+
+          ctx.restore();
+
+          if (particles.length > 0) {
+            animId = requestAnimationFrame(loop);
+          } else {
+            animId = null;
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+          }
+        }
+
+        window.addEventListener(
+          'pointerdown',
+          function (e) {
+            spawnBurst(e.clientX, e.clientY);
+          },
+          { passive: true }
+        );
+      })();
+    </script>
   </body>
 </html>
 

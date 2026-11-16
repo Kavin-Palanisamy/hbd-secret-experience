@@ -1,0 +1,85 @@
+{
+  "id": "hbd-kavin-demo88",
+  "createdAt": "2026-11-03T16:54:11.192Z",
+  "updatedAt": "2026-11-03T16:54:11.192Z",
+  "recipientName": "Kavin",
+  "senderName": "Antigravity Creator",
+  "birthdayWish": "Wishing you another extraordinary year filled with breakthroughs and joy!",
+  "thankYouMessage": "Thank you for being such an inspiring person.",
+  "globalSounds": {
+    "scrollSoundUrl": "/api/birthdays/test-e2e-kavin/media/test-sfx-1793724851060-zcwcw5.mp3",
+    "tapSoundUrl": "/api/birthdays/test-e2e-kavin/media/test-sfx-1793724851060-zcwcw5.mp3",
+    "chapterTransitionSoundUrl": "/api/birthdays/test-e2e-kavin/media/test-sfx-1793724851060-zcwcw5.mp3",
+    "successSoundUrl": "/api/birthdays/test-e2e-kavin/media/test-sfx-1793724851060-zcwcw5.mp3"
+  },
+  "chapter1": {
+    "recipientName": "Kavin",
+    "birthdayWish": "Wishing you another extraordinary year filled with breakthroughs and joy!",
+    "additionalMessage": "Headphones recommended for maximum impact!",
+    "celebrationSoundUrl": "/api/birthdays/test-e2e-kavin/media/test-sfx-1793724851060-zcwcw5.mp3"
+  },
+  "chapter2": {
+    "candleCelebrationSoundUrl": "/api/birthdays/test-e2e-kavin/media/test-sfx-1793724851060-zcwcw5.mp3"
+  },
+  "chapter3": {
+    "videoUrl": "/api/birthdays/test-e2e-kavin/media/test-sfx-1793724851060-zcwcw5.mp3",
+    "backgroundAudioUrl": "",
+    "caption": "A special surprise message from your team."
+  },
+  "chapter4": {
+    "audioUrl": "/api/birthdays/test-e2e-kavin/media/test-sfx-1793724851060-zcwcw5.mp3",
+    "caption": "A heartfelt voice note just for you."
+  },
+  "chapter5": {
+    "memories": [
+      {
+        "id": "mem-1",
+        "imageUrl": "/api/birthdays/test-e2e-kavin/media/test-sfx-1793724851060-zcwcw5.mp3",
+        "title": "Memory Title #1",
+        "description": "Story for memory #1",
+        "date": "Year 2020"
+      },
+      {
+        "id": "mem-2",
+        "imageUrl": "/api/birthdays/test-e2e-kavin/media/test-sfx-1793724851060-zcwcw5.mp3",
+        "title": "Memory Title #2",
+        "description": "Story for memory #2",
+        "date": "Year 2021"
+      },
+      {
+        "id": "mem-3",
+        "imageUrl": "/api/birthdays/test-e2e-kavin/media/test-sfx-1793724851060-zcwcw5.mp3",
+        "title": "Memory Title #3",
+        "description": "Story for memory #3",
+        "date": "Year 2022"
+      },
+      {
+        "id": "mem-4",
+        "imageUrl": "/api/birthdays/test-e2e-kavin/media/test-sfx-1793724851060-zcwcw5.mp3",
+        "title": "Memory Title #4",
+        "description": "Story for memory #4",
+        "date": "Year 2023"
+      },
+      {
+        "id": "mem-5",
+        "imageUrl": "/api/birthdays/test-e2e-kavin/media/test-sfx-1793724851060-zcwcw5.mp3",
+        "title": "Memory Title #5",
+        "description": "Story for memory #5",
+        "date": "Year 2024"
+      },
+      {
+        "id": "mem-6",
+        "imageUrl": "/api/birthdays/test-e2e-kavin/media/test-sfx-1793724851060-zcwcw5.mp3",
+        "title": "Memory Title #6",
+        "description": "Story for memory #6",
+        "date": "Year 2025"
+      }
+    ]
+  },
+  "chapter6": {
+    "thankYouMessage": "Thank you for being such an inspiring person.",
+    "senderName": "Antigravity Creator",
+    "specialThanks": "All friends who contributed memories",
+    "finalMusicUrl": "/api/birthdays/test-e2e-kavin/media/test-sfx-1793724851060-zcwcw5.mp3"
+  }
+}

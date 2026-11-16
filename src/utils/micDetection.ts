@@ -1,6 +1,7 @@
 /**
  * Web Audio API Microphone detector for detecting blowing sounds onto candles.
- * Safely handles permissions, audio analysis, and proper resource teardown.
+ * Safely handles permissions, audio analysis with RMS and frequency filtering,
+ * and proper resource teardown.
  */
 
 export class MicBlowDetector {
@@ -11,16 +12,18 @@ export class MicBlowDetector {
   private animFrameId: number | null = null;
   private onBlowCallback: (() => void) | null = null;
   private blowStreak: number = 0;
+  private readonly REQUIRED_BLOW_STREAK = 5; // Sustained frames required
 
   public async startListening(
     onReady?: () => void,
     onBlow?: () => void,
-    onError?: () => void
+    onError?: (error: string) => void
   ): Promise<{ success: boolean; error?: string }> {
     try {
       if (onBlow) this.onBlowCallback = onBlow;
       this.blowStreak = 0;
 
+      // Request microphone permission only when invoked
       const stream = await navigator.mediaDevices.getUserMedia({
         audio: {
           echoCancellation: false,
@@ -30,19 +33,21 @@ export class MicBlowDetector {
       });
 
       this.stream = stream;
-      const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+      const AudioCtx =
+        window.AudioContext ||
+        (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
       this.audioCtx = new AudioCtx();
       const source = this.audioCtx.createMediaStreamSource(stream);
 
       this.analyser = this.audioCtx.createAnalyser();
-      this.analyser.fftSize = 256;
-      this.analyser.smoothingTimeConstant = 0.2;
+      this.analyser.fftSize = 512;
+      this.analyser.smoothingTimeConstant = 0.3;
 
-      // Bandpass filter to isolate breath / blowing turbulent noise
+      // Bandpass filter centered around 600Hz-1200Hz where breath/wind turbulences are prominent
       const filter = this.audioCtx.createBiquadFilter();
       filter.type = 'bandpass';
-      filter.frequency.value = 800;
-      filter.Q.value = 1.0;
+      filter.frequency.value = 850;
+      filter.Q.value = 1.2;
 
       source.connect(filter);
       filter.connect(this.analyser);
@@ -54,8 +59,13 @@ export class MicBlowDetector {
       return { success: true };
     } catch (err: unknown) {
       this.stopListening();
-      if (onError) onError();
-      const errorMessage = err instanceof Error ? err.message : 'Microphone permission denied';
+      const errorMessage =
+        err instanceof DOMException && err.name === 'NotAllowedError'
+          ? 'Microphone permission was denied.'
+          : err instanceof Error
+          ? err.message
+          : 'Microphone unavailable or not permitted.';
+      if (onError) onError(errorMessage);
       return { success: false, error: errorMessage };
     }
   }
@@ -63,25 +73,41 @@ export class MicBlowDetector {
   private detectLoop = () => {
     if (!this.isListening || !this.analyser) return;
 
-    const bufferLength = this.analyser.frequencyBinCount;
-    const dataArray = new Uint8Array(bufferLength);
-    this.analyser.getByteFrequencyData(dataArray);
+    const bufferLength = this.analyser.fftSize;
+    const timeData = new Uint8Array(bufferLength);
+    this.analyser.getByteTimeDomainData(timeData);
 
-    // Calculate volume in breath frequencies
-    let sum = 0;
+    // Calculate RMS amplitude (volume level)
+    let sumSquares = 0;
     for (let i = 0; i < bufferLength; i++) {
-      sum += dataArray[i];
+      const normalized = (timeData[i] - 128) / 128;
+      sumSquares += normalized * normalized;
     }
-    const average = sum / bufferLength;
+    const rms = Math.sqrt(sumSquares / bufferLength);
 
-    // Threshold for blowing sound (turbulent acoustic energy)
-    if (average > 36) {
+    // Get frequency data to distinguish turbulent noise from pure tones
+    const freqData = new Uint8Array(this.analyser.frequencyBinCount);
+    this.analyser.getByteFrequencyData(freqData);
+
+    let freqSum = 0;
+    for (let i = 0; i < freqData.length; i++) {
+      freqSum += freqData[i];
+    }
+    const freqAvg = freqSum / freqData.length;
+
+    // Blowing acoustic profile: high breath noise energy across the bandpass filter and sustained RMS > 0.08
+    const isBlowingFrame = rms > 0.075 && freqAvg > 28;
+
+    if (isBlowingFrame) {
       this.blowStreak++;
-      if (this.blowStreak >= 3) {
+      if (this.blowStreak >= this.REQUIRED_BLOW_STREAK) {
         if (this.onBlowCallback) {
           this.onBlowCallback();
         }
         this.blowStreak = 0;
+        // Automatically stop listening once blowing is successfully detected
+        this.stopListening();
+        return;
       }
     } else {
       this.blowStreak = Math.max(0, this.blowStreak - 1);
@@ -97,7 +123,11 @@ export class MicBlowDetector {
       this.animFrameId = null;
     }
     if (this.stream) {
-      this.stream.getTracks().forEach(track => track.stop());
+      this.stream.getTracks().forEach(track => {
+        try {
+          track.stop();
+        } catch {}
+      });
       this.stream = null;
     }
     if (this.audioCtx && this.audioCtx.state !== 'closed') {

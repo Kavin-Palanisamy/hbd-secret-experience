@@ -1,0 +1,85 @@
+{
+  "id": "hbd-kavin-9c2474",
+  "createdAt": "2026-11-03T17:09:18.590Z",
+  "updatedAt": "2026-11-03T17:09:18.590Z",
+  "recipientName": "Kavin",
+  "senderName": "Namatha",
+  "birthdayWish": "Nalairu po",
+  "thankYouMessage": "Namatha pannathu",
+  "globalSounds": {
+    "scrollSoundUrl": "/api/birthdays/draft-3s2yje6/media/dei_thambi-1793725520275-zl8ge9.mp3",
+    "tapSoundUrl": "/api/birthdays/draft-3s2yje6/media/dei_thambi-1793725528126-ybuqve.mp3",
+    "chapterTransitionSoundUrl": "/api/birthdays/draft-3s2yje6/media/dei_thambi-1793725531682-e30s0h.mp3",
+    "successSoundUrl": "/api/birthdays/draft-3s2yje6/media/dei_thambi-1793725535165-teqsg3.mp3"
+  },
+  "chapter1": {
+    "recipientName": "Kavin",
+    "birthdayWish": "Nalairu po",
+    "additionalMessage": "",
+    "celebrationSoundUrl": ""
+  },
+  "chapter2": {
+    "candleCelebrationSoundUrl": ""
+  },
+  "chapter3": {
+    "videoUrl": "/api/birthdays/draft-3s2yje6/media/Create_a_photorealistic_cinematic_scene_e9813ae8-1793725645798-ee7cfs.mp4",
+    "backgroundAudioUrl": "",
+    "caption": ""
+  },
+  "chapter4": {
+    "audioUrl": "/api/birthdays/draft-3s2yje6/media/raga_revenge-1793725657902-2or9ym.mp3",
+    "caption": ""
+  },
+  "chapter5": {
+    "memories": [
+      {
+        "id": "memory-1",
+        "imageUrl": "/api/birthdays/draft-3s2yje6/media/vinayak_Officer-1793725666888-3sk5i0.png",
+        "title": "er",
+        "description": "wed",
+        "date": "qwe"
+      },
+      {
+        "id": "memory-2",
+        "imageUrl": "/api/birthdays/draft-3s2yje6/media/Police_Officer-1793725670180-t3g1mx.png",
+        "title": "we",
+        "description": "erfg",
+        "date": "erfg"
+      },
+      {
+        "id": "memory-3",
+        "imageUrl": "/api/birthdays/draft-3s2yje6/media/IG-1793725674098-ya7vq2.png",
+        "title": "f",
+        "description": "erfger",
+        "date": "werf"
+      },
+      {
+        "id": "memory-4",
+        "imageUrl": "/api/birthdays/draft-3s2yje6/media/John_Durairaj-1793725680143-szl20z.png",
+        "title": "wedrfwedr",
+        "description": "werf",
+        "date": "wedrf"
+      },
+      {
+        "id": "memory-5",
+        "imageUrl": "/api/birthdays/draft-3s2yje6/media/Parthiban-1793725684849-rz0cdc.jpg",
+        "title": "wedr",
+        "description": "sd",
+        "date": "sdf"
+      },
+      {
+        "id": "memory-6",
+        "imageUrl": "/api/birthdays/draft-3s2yje6/media/Tiger_Muthuvel_Pandian-1793725691344-6s0k4n.webp",
+        "title": "dff",
+        "description": "ff",
+        "date": "ed"
+      }
+    ]
+  },
+  "chapter6": {
+    "thankYouMessage": "Namatha pannathu",
+    "senderName": "Namatha",
+    "specialThanks": "",
+    "finalMusicUrl": ""
+  }
+}

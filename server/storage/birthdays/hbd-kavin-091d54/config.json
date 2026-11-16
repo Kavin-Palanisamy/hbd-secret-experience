@@ -1,0 +1,83 @@
+{
+  "id": "hbd-kavin-091d54",
+  "createdAt": "2026-11-11T06:20:59.207Z",
+  "updatedAt": "2026-11-11T06:20:59.207Z",
+  "recipientName": "Kavin",
+  "senderName": "edfv",
+  "birthdayWish": "edfv",
+  "thankYouMessage": "edfv",
+  "globalSounds": {
+    "scrollSoundUrl": "/api/birthdays/draft-ox8tn74/media/dei_thambi-1794377906629-qmz38u.mp3",
+    "tapSoundUrl": "/api/birthdays/draft-ox8tn74/media/dei_thambi-1794377910442-gntxla.mp3"
+  },
+  "chapter1": {
+    "recipientName": "Kavin",
+    "birthdayWish": "edfv",
+    "additionalMessage": "edf",
+    "celebrationSoundUrl": "/api/birthdays/draft-ox8tn74/media/dei_thambi-1794377928862-tcbk9y.mp3"
+  },
+  "chapter2": {
+    "candleCelebrationSoundUrl": "/api/birthdays/draft-ox8tn74/media/raga_revenge-1794377943312-afx32q.mp3"
+  },
+  "chapter3": {
+    "videoUrl": "/api/birthdays/draft-ox8tn74/media/Create_a_photorealistic_cinematic_scene_e9813ae8-1794377958710-746jed.mp4",
+    "backgroundAudioUrl": "",
+    "caption": ""
+  },
+  "chapter4": {
+    "audioUrl": "/api/birthdays/draft-ox8tn74/media/dei_thambi-1794377980340-qodh5s.mp3",
+    "caption": ""
+  },
+  "chapter5": {
+    "memories": [
+      {
+        "id": "memory-1",
+        "imageUrl": "/api/birthdays/draft-ox8tn74/media/giphy-1794377994742-2gqss8.gif",
+        "title": "dfjkl",
+        "description": "ul",
+        "date": "op"
+      },
+      {
+        "id": "memory-2",
+        "imageUrl": "/api/birthdays/draft-ox8tn74/media/thalapathy-vijay-vijay-ezgif_com-speed-1794377998011-2bwqum.gif",
+        "title": "kl;o;",
+        "description": "l;",
+        "date": "p["
+      },
+      {
+        "id": "memory-3",
+        "imageUrl": "/api/birthdays/draft-ox8tn74/media/Commissioner_Sathya_Dev-1794378002839-crqevl.png",
+        "title": "kl",
+        "description": "kl;",
+        "date": ""
+      },
+      {
+        "id": "memory-4",
+        "imageUrl": "/api/birthdays/draft-ox8tn74/media/vinayak_Officer-1794378008295-m8brmj.png",
+        "title": "p[",
+        "description": "kl",
+        "date": ""
+      },
+      {
+        "id": "memory-5",
+        "imageUrl": "/api/birthdays/draft-ox8tn74/media/Parthiban-1794378012282-5uadda.jpg",
+        "title": "lk",
+        "description": "jkl",
+        "date": ""
+      },
+      {
+        "id": "memory-6",
+        "imageUrl": "/api/birthdays/draft-ox8tn74/media/Police_Officer-1794378017271-0wb8dc.png",
+        "title": "jkl",
+        "description": "kl",
+        "date": ""
+      }
+    ]
+  },
+  "chapter6": {
+    "thankYouMessage": "edfv",
+    "senderName": "edfv",
+    "specialThanks": "",
+    "finalMusicUrl": ""
+  }
+}

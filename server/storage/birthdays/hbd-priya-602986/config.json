@@ -1,0 +1,74 @@
+{
+  "id": "hbd-priya-602986",
+  "createdAt": "2026-11-16T10:37:04.313Z",
+  "updatedAt": "2026-11-16T10:37:04.313Z",
+  "recipientName": "Priya",
+  "senderName": "Arun",
+  "birthdayWish": "Wishing you a magnificent birthday full of joy and laughter!",
+  "thankYouMessage": "Thank you for bringing so much light into the world!",
+  "globalSounds": {},
+  "chapter1": {
+    "recipientName": "Priya",
+    "birthdayWish": "Wishing you a magnificent birthday full of joy and laughter!",
+    "additionalMessage": "",
+    "celebrationSoundUrl": ""
+  },
+  "chapter2": {
+    "candleCelebrationSoundUrl": ""
+  },
+  "chapter3": {
+    "videoUrl": "/assets/video_20261111_125120.mp4",
+    "backgroundAudioUrl": "",
+    "caption": "Best memories together!"
+  },
+  "chapter4": {
+    "audioUrl": "/assets/voice-sample.mp3",
+    "caption": "A personal note from Arun"
+  },
+  "chapter5": {
+    "memories": [
+      {
+        "id": "m1",
+        "imageUrl": "/assets/memories/m1.jpg",
+        "title": "College Days",
+        "description": "Where our friendship began."
+      },
+      {
+        "id": "m2",
+        "imageUrl": "/assets/memories/m2.jpg",
+        "title": "Roadtrip 2023",
+        "description": "Lost in the hills together."
+      },
+      {
+        "id": "m3",
+        "imageUrl": "/assets/memories/m3.jpg",
+        "title": "Diwali Night",
+        "description": "Laughter and sparklers."
+      },
+      {
+        "id": "m4",
+        "imageUrl": "/assets/memories/m4.jpg",
+        "title": "Beach Sunset",
+        "description": "Watching waves till dusk."
+      },
+      {
+        "id": "m5",
+        "imageUrl": "/assets/memories/m5.jpg",
+        "title": "Graduation",
+        "description": "We did it together!"
+      },
+      {
+        "id": "m6",
+        "imageUrl": "/assets/memories/m6.jpg",
+        "title": "Today",
+        "description": "Celebrating you always."
+      }
+    ]
+  },
+  "chapter6": {
+    "thankYouMessage": "Thank you for bringing so much light into the world!",
+    "senderName": "Arun",
+    "specialThanks": "Our wonderful family and friends",
+    "finalMusicUrl": ""
+  }
+}
