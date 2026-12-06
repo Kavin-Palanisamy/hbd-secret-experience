@@ -1,0 +1,88 @@
+{
+  "id": "hbd-kavin-f25d39",
+  "createdAt": "2026-12-06T08:44:12.521Z",
+  "updatedAt": "2026-12-06T08:44:12.521Z",
+  "recipientName": "Kavin",
+  "senderName": "dfb",
+  "birthdayWish": "sdfb",
+  "thankYouMessage": "dfgb",
+  "globalSounds": {},
+  "starIntro": {
+    "recipientName": "Kavin",
+    "photoUrl": "/api/birthdays/draft-fzy8229/media/star-portrait-1796545944784-1796545944805-axautu.jpg",
+    "title": "",
+    "subtitle": "",
+    "introMusicUrl": "",
+    "titleRevealSoundUrl": ""
+  },
+  "chapter1": {
+    "recipientName": "Kavin",
+    "birthdayWish": "sdfb",
+    "additionalMessage": "",
+    "celebrationSoundUrl": ""
+  },
+  "chapter2": {
+    "candleCelebrationSoundUrl": ""
+  },
+  "chapter3": {
+    "videoUrl": "/api/birthdays/draft-55e8jfa/media/video_20261111_125120-1796546577520-truj8v.mp4",
+    "backgroundAudioUrl": "",
+    "caption": ""
+  },
+  "chapter4": {
+    "audioUrl": "/api/birthdays/draft-55e8jfa/media/raga_revenge-1796546583082-mdpb4b.mp3",
+    "caption": ""
+  },
+  "chapter5": {
+    "memories": [
+      {
+        "id": "memory-1",
+        "imageUrl": "/api/birthdays/draft-55e8jfa/media/5819417-2560x1440-desktop-hd-pc-background-photo-1796546589081-qcfgxu.jpg",
+        "title": "sdf",
+        "description": "sdf",
+        "date": ""
+      },
+      {
+        "id": "memory-2",
+        "imageUrl": "/api/birthdays/draft-55e8jfa/media/5819386-3840x2160-desktop-hd-pc-wallpaper-image-1796546592006-6w68z9.jpg",
+        "title": "dfv",
+        "description": "sdf",
+        "date": ""
+      },
+      {
+        "id": "memory-3",
+        "imageUrl": "/api/birthdays/draft-55e8jfa/media/5818513-3840x2160-desktop-hd-laptop-background-1796546595448-p974ug.jpg",
+        "title": "sdf",
+        "description": "sdfv",
+        "date": ""
+      },
+      {
+        "id": "memory-4",
+        "imageUrl": "/api/birthdays/draft-55e8jfa/media/5819417-2560x1440-desktop-hd-pc-background-photo-1796546599868-7bh5vg.jpg",
+        "title": "sdfv",
+        "description": "sdfv",
+        "date": ""
+      },
+      {
+        "id": "memory-5",
+        "imageUrl": "/api/birthdays/draft-55e8jfa/media/5819386-3840x2160-desktop-hd-pc-wallpaper-image-1796546606541-q2xhb5.jpg",
+        "title": "sdf",
+        "description": "sdfv",
+        "date": ""
+      },
+      {
+        "id": "memory-6",
+        "imageUrl": "/api/birthdays/draft-55e8jfa/media/5818513-3840x2160-desktop-hd-laptop-background-1796546609765-of320b.jpg",
+        "title": "sdf",
+        "description": "sdf",
+        "date": ""
+      }
+    ]
+  },
+  "chapter6": {
+    "thankYouMessage": "dfgb",
+    "senderName": "dfb",
+    "specialThanks": "",
+    "finalMusicUrl": ""
+  }
+}
