@@ -13,6 +13,15 @@ export interface GlobalSounds {
   successSoundUrl?: string;
 }
 
+export interface StarIntroConfig {
+  recipientName?: string;
+  photoUrl: string;
+  title?: string;
+  subtitle?: string;
+  introMusicUrl?: string;
+  titleRevealSoundUrl?: string;
+}
+
 export interface Chapter1Config {
   recipientName: string;
   birthdayWish: string;
@@ -59,7 +68,10 @@ export interface BirthdayConfig {
   
   // Section B
   globalSounds: GlobalSounds;
-  
+
+  // Opening Sequence — Star Portrait Intro (Stage 0 / Chapter 7 Opening)
+  starIntro?: StarIntroConfig;
+
   // Chapters
   chapter1: Chapter1Config;
   chapter2: Chapter2Config;

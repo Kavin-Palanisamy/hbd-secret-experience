@@ -16,7 +16,7 @@ export const DashboardPreviewModal: React.FC<DashboardPreviewModalProps> = ({
   config,
   onProceedToPublish,
 }) => {
-  const [activeTab, setActiveTab] = useState<number>(1);
+  const [activeTab, setActiveTab] = useState<number>(config.starIntro?.photoUrl ? 0 : 1);
   const [playingAudio, setPlayingAudio] = useState<string | null>(null);
 
   if (!isOpen) return null;
@@ -65,6 +65,17 @@ export const DashboardPreviewModal: React.FC<DashboardPreviewModalProps> = ({
 
           {/* Chapter Tabs */}
           <div className="flex border-b border-zinc-800 bg-zinc-950 px-4 overflow-x-auto gap-2 py-2">
+            <button
+              key="ch-tab-0"
+              onClick={() => setActiveTab(0)}
+              className={`px-3 py-1.5 rounded-xl text-xs font-cinzel font-semibold whitespace-nowrap transition cursor-pointer ${
+                activeTab === 0
+                  ? 'bg-amber-500 text-zinc-950 shadow-md'
+                  : 'text-zinc-400 hover:text-zinc-200 hover:bg-zinc-900'
+              }`}
+            >
+              ★ Star Intro
+            </button>
             {[1, 2, 3, 4, 5, 6].map((ch) => (
               <button
                 key={`ch-tab-${ch}`}
@@ -82,6 +93,59 @@ export const DashboardPreviewModal: React.FC<DashboardPreviewModalProps> = ({
 
           {/* Body Content */}
           <div className="flex-1 overflow-y-auto p-5 sm:p-6 space-y-6">
+            {/* Star Portrait Intro Preview */}
+            {activeTab === 0 && (
+              <div className="space-y-4 max-w-xl mx-auto text-center py-4">
+                <span className="text-[11px] font-mono tracking-widest text-amber-400 uppercase">
+                  OPENING SEQUENCE • STAR PORTRAIT REVEAL
+                </span>
+                <h2 className="text-xl sm:text-2xl font-cinzel text-white uppercase tracking-wider">
+                  {config.starIntro?.title || 'THE ONE AND ONLY'} —{' '}
+                  <span className="text-amber-400">
+                    {config.starIntro?.recipientName || config.recipientName || '[RECIPIENT]'}
+                  </span>
+                </h2>
+                <p className="text-xs font-mono text-zinc-400 uppercase tracking-widest">
+                  {config.starIntro?.subtitle || 'THE UNIVERSE CELEBRATES YOU.'}
+                </p>
+
+                {config.starIntro?.photoUrl ? (
+                  <div className="mx-auto w-44 h-56 rounded-2xl overflow-hidden border border-amber-400/40 bg-black shadow-xl">
+                    <img
+                      src={config.starIntro.photoUrl}
+                      alt="Star Portrait"
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                ) : (
+                  <div className="p-6 rounded-2xl bg-zinc-900/40 border border-dashed border-rose-500/40 text-xs text-rose-300">
+                    Portrait photograph missing. Upload a photo in Birthday Star Intro before publishing.
+                  </div>
+                )}
+
+                <div className="flex flex-wrap items-center justify-center gap-2">
+                  {config.starIntro?.introMusicUrl && (
+                    <button
+                      onClick={() => playPreviewAudio(config.starIntro!.introMusicUrl!)}
+                      className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-purple-500/20 text-purple-300 text-xs font-mono cursor-pointer"
+                    >
+                      <Volume2 className="w-3.5 h-3.5" />
+                      <span>Test Intro Music</span>
+                    </button>
+                  )}
+                  {config.starIntro?.titleRevealSoundUrl && (
+                    <button
+                      onClick={() => playPreviewAudio(config.starIntro!.titleRevealSoundUrl!)}
+                      className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-amber-500/20 text-amber-300 text-xs font-mono cursor-pointer"
+                    >
+                      <Volume2 className="w-3.5 h-3.5" />
+                      <span>Test Title Reveal SFX</span>
+                    </button>
+                  )}
+                </div>
+              </div>
+            )}
+
             {/* Chapter 1 Preview */}
             {activeTab === 1 && (
               <div className="space-y-4 max-w-xl mx-auto text-center py-4">

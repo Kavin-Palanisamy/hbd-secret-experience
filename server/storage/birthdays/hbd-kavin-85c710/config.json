@@ -1,0 +1,90 @@
+{
+  "id": "hbd-kavin-85c710",
+  "createdAt": "2026-12-05T15:00:17.808Z",
+  "updatedAt": "2026-12-05T15:00:17.808Z",
+  "recipientName": "Kavin",
+  "senderName": "Kumar",
+  "birthdayWish": "Valthukal",
+  "thankYouMessage": "nallairu bro",
+  "globalSounds": {
+    "tapSoundUrl": "/api/birthdays/draft-fpq78go/media/dei_thambi-1796482723453-cxw1t1.mp3"
+  },
+  "starIntro": {
+    "recipientName": "Kavin",
+    "photoUrl": "/api/birthdays/draft-fpq78go/media/star-portrait-1796482698235-1796482698289-mtf1e2.jpg",
+    "title": "Thalaiva",
+    "subtitle": "",
+    "introMusicUrl": "",
+    "titleRevealSoundUrl": ""
+  },
+  "chapter1": {
+    "recipientName": "Kavin",
+    "birthdayWish": "Valthukal",
+    "additionalMessage": "",
+    "celebrationSoundUrl": ""
+  },
+  "chapter2": {
+    "candleCelebrationSoundUrl": ""
+  },
+  "chapter3": {
+    "videoUrl": "/api/birthdays/draft-fpq78go/media/video_20261111_125120-1796482755141-z6s1ou.mp4",
+    "backgroundAudioUrl": "",
+    "caption": ""
+  },
+  "chapter4": {
+    "audioUrl": "/api/birthdays/draft-fpq78go/media/Veezha_Veera_-_OM_Movie___BGM-1796482760637-dai0fj.mp3",
+    "caption": ""
+  },
+  "chapter5": {
+    "memories": [
+      {
+        "id": "memory-1",
+        "imageUrl": "/api/birthdays/draft-fpq78go/media/5819417-2560x1440-desktop-hd-pc-background-photo-1796482766508-83fi45.jpg",
+        "title": "df",
+        "description": "qwsd",
+        "date": ""
+      },
+      {
+        "id": "memory-2",
+        "imageUrl": "/api/birthdays/draft-fpq78go/media/5819386-3840x2160-desktop-hd-pc-wallpaper-image-1796482769572-k35cfg.jpg",
+        "title": "wsd",
+        "description": "wsd",
+        "date": ""
+      },
+      {
+        "id": "memory-3",
+        "imageUrl": "/api/birthdays/draft-fpq78go/media/5818513-3840x2160-desktop-hd-laptop-background-1796482773231-ar60bu.jpg",
+        "title": "wed",
+        "description": "wedf",
+        "date": ""
+      },
+      {
+        "id": "memory-4",
+        "imageUrl": "/api/birthdays/draft-fpq78go/media/5819417-2560x1440-desktop-hd-pc-background-photo-1796482777483-yfvg78.jpg",
+        "title": "wed",
+        "description": "qwed",
+        "date": ""
+      },
+      {
+        "id": "memory-5",
+        "imageUrl": "/api/birthdays/draft-fpq78go/media/5818513-3840x2160-desktop-hd-laptop-background-1796482780458-mzvzyw.jpg",
+        "title": "qwedrf",
+        "description": "wedf",
+        "date": ""
+      },
+      {
+        "id": "memory-6",
+        "imageUrl": "/api/birthdays/draft-fpq78go/media/5819386-3840x2160-desktop-hd-pc-wallpaper-image-1796482784640-4yvcy9.jpg",
+        "title": "qawsdef",
+        "description": "wsd",
+        "date": ""
+      }
+    ]
+  },
+  "chapter6": {
+    "thankYouMessage": "nallairu bro",
+    "senderName": "Kumar",
+    "specialThanks": "",
+    "finalMusicUrl": ""
+  }
+}

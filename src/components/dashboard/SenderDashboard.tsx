@@ -14,10 +14,12 @@ import {
   Flame,
   CheckCircle2,
   ArrowLeft,
+  Star,
 } from 'lucide-react';
 import { BirthdayConfig, MemoryItem } from '../../types/birthday';
 import { birthdayApi } from '../../services/birthdayApi';
 import { PersonalInfoSection } from './PersonalInfoSection';
+import { BirthdayStarIntroSection } from './BirthdayStarIntroSection';
 import { GlobalSoundsSection } from './GlobalSoundsSection';
 import { Chapter1Section } from './Chapter1Section';
 import { Chapter2Section } from './Chapter2Section';
@@ -39,10 +41,25 @@ export const SenderDashboard: React.FC<SenderDashboardProps> = ({ onNavigate }) 
   });
 
   const [config, setConfig] = useState<BirthdayConfig>(() => {
+    const emptyStarIntro = {
+      recipientName: '',
+      photoUrl: '',
+      title: '',
+      subtitle: '',
+      introMusicUrl: '',
+      titleRevealSoundUrl: '',
+    };
+
     // Check localStorage for draft
     try {
       const saved = localStorage.getItem('hbd_sender_draft');
-      if (saved) return JSON.parse(saved);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        return {
+          ...parsed,
+          starIntro: { ...emptyStarIntro, ...(parsed.starIntro || {}) },
+        };
+      }
     } catch {}
 
     const initialMemories: MemoryItem[] = Array.from({ length: 6 }, (_, i) => ({
@@ -62,6 +79,7 @@ export const SenderDashboard: React.FC<SenderDashboardProps> = ({ onNavigate }) 
       birthdayWish: '',
       thankYouMessage: '',
       globalSounds: {},
+      starIntro: emptyStarIntro,
       chapter1: {
         recipientName: '',
         birthdayWish: '',
@@ -112,7 +130,10 @@ export const SenderDashboard: React.FC<SenderDashboardProps> = ({ onNavigate }) 
   const validateForm = (): string[] => {
     const errors: string[] = [];
     if (!config.recipientName.trim()) {
-      errors.push("Birthday person's name is required (Section A).");
+      errors.push("Birthday person's name is required (Section A / Star Intro).");
+    }
+    if (!config.starIntro?.photoUrl?.trim()) {
+      errors.push("Birthday Star Introduction requires uploading the birthday person's photograph.");
     }
     if (!config.senderName.trim()) {
       errors.push("Sender's name is required (Section A).");
@@ -168,6 +189,14 @@ export const SenderDashboard: React.FC<SenderDashboardProps> = ({ onNavigate }) 
         birthdayWish: config.birthdayWish,
         thankYouMessage: config.thankYouMessage,
         globalSounds: config.globalSounds,
+        starIntro: {
+          recipientName: config.starIntro?.recipientName?.trim() || config.recipientName.trim(),
+          photoUrl: config.starIntro?.photoUrl?.trim() || '',
+          title: config.starIntro?.title?.trim() || '',
+          subtitle: config.starIntro?.subtitle?.trim() || '',
+          introMusicUrl: config.starIntro?.introMusicUrl || '',
+          titleRevealSoundUrl: config.starIntro?.titleRevealSoundUrl || '',
+        },
         chapter1: {
           recipientName: config.chapter1.recipientName || config.recipientName,
           birthdayWish: config.chapter1.birthdayWish || config.birthdayWish,
@@ -210,6 +239,7 @@ export const SenderDashboard: React.FC<SenderDashboardProps> = ({ onNavigate }) 
 
   const navItems = [
     { id: 'personal', label: 'Personal Info', icon: Heart, badge: 'A' },
+    { id: 'star-intro', label: 'Star Intro', icon: Star, badge: '★' },
     { id: 'sounds', label: 'Global Audio', icon: Volume2, badge: 'B' },
     { id: 'ch1', label: 'Ch 1: The Reveal', icon: Sparkles, badge: '1' },
     { id: 'ch2', label: 'Ch 2: Make A Wish', icon: Flame, badge: '2' },
@@ -356,7 +386,60 @@ export const SenderDashboard: React.FC<SenderDashboardProps> = ({ onNavigate }) 
                 senderName={config.senderName}
                 birthdayWish={config.birthdayWish}
                 thankYouMessage={config.thankYouMessage}
-                onChange={(fields) => setConfig((prev) => ({ ...prev, ...fields }))}
+                onChange={(fields) =>
+                  setConfig((prev) => ({
+                    ...prev,
+                    ...fields,
+                    ...(fields.recipientName !== undefined
+                      ? {
+                          starIntro: {
+                            photoUrl: prev.starIntro?.photoUrl || '',
+                            ...prev.starIntro,
+                            recipientName: fields.recipientName,
+                          },
+                        }
+                      : {}),
+                  }))
+                }
+              />
+            </div>
+          )}
+
+          {activeSection === 'star-intro' && (
+            <div className="p-6 rounded-3xl bg-zinc-950/70 border border-amber-500/30 backdrop-blur-xl shadow-xl">
+              <div className="mb-5">
+                <span className="text-[11px] font-mono tracking-widest text-amber-400 uppercase">
+                  OPENING SEQUENCE • MANDATORY PORTRAIT
+                </span>
+                <h2 className="text-xl font-cinzel font-bold text-white mt-1">
+                  Birthday Star Introduction
+                </h2>
+                <p className="text-xs text-zinc-400 mt-0.5">
+                  Opening cosmic sequence where thousands of animated stars reconstruct the birthday person&apos;s portrait before unveiling their name in metallic cinema typography.
+                </p>
+              </div>
+              <BirthdayStarIntroSection
+                config={
+                  config.starIntro || {
+                    recipientName: config.recipientName,
+                    photoUrl: '',
+                    title: '',
+                    subtitle: '',
+                    introMusicUrl: '',
+                    titleRevealSoundUrl: '',
+                  }
+                }
+                birthdayId={draftId}
+                recipientName={config.recipientName}
+                onChange={(starIntro, syncedRecipientName) =>
+                  setConfig((prev) => ({
+                    ...prev,
+                    starIntro,
+                    ...(syncedRecipientName !== undefined
+                      ? { recipientName: syncedRecipientName }
+                      : {}),
+                  }))
+                }
               />
             </div>
           )}

@@ -3,6 +3,7 @@ import multer from 'multer';
 import fs from 'fs';
 import path from 'path';
 import { storageService } from '../services/storage/localStorage';
+import { chapter1NodeEngine } from '../services/chapter1Engine';
 import { BirthdayConfig, CreateBirthdayPayload } from '../types';
 
 const router = express.Router();
@@ -63,6 +64,13 @@ router.post('/birthdays', async (req: Request, res: Response): Promise<void> => 
       res.status(400).json({ success: false, error: 'Final thank-you message is required' });
       return;
     }
+    if (!payload.starIntro?.photoUrl?.trim()) {
+      res.status(400).json({
+        success: false,
+        error: "Birthday Star Introduction requires uploading the birthday person's photograph.",
+      });
+      return;
+    }
 
     // Memories validation: must have exactly 6 photographs
     if (!payload.chapter5?.memories || payload.chapter5.memories.length !== 6) {
@@ -112,6 +120,14 @@ router.post('/birthdays', async (req: Request, res: Response): Promise<void> => 
       birthdayWish: payload.birthdayWish.trim(),
       thankYouMessage: payload.thankYouMessage.trim(),
       globalSounds: payload.globalSounds || {},
+      starIntro: {
+        recipientName: payload.starIntro?.recipientName?.trim() || payload.recipientName.trim(),
+        photoUrl: payload.starIntro?.photoUrl?.trim() || '',
+        title: payload.starIntro?.title?.trim() ?? '',
+        subtitle: payload.starIntro?.subtitle?.trim() ?? '',
+        introMusicUrl: payload.starIntro?.introMusicUrl || '',
+        titleRevealSoundUrl: payload.starIntro?.titleRevealSoundUrl || '',
+      },
       chapter1: {
         recipientName: payload.chapter1?.recipientName?.trim() || payload.recipientName.trim(),
         birthdayWish: payload.chapter1?.birthdayWish?.trim() || payload.birthdayWish.trim(),
@@ -275,6 +291,59 @@ router.get('/birthdays/:id/media/:filename', async (req: Request, res: Response)
   } catch (err: unknown) {
     const msg = err instanceof Error ? err.message : 'Error serving file';
     res.status(500).send(msg);
+  }
+});
+
+// POST /api/chapter1/celestial-manifest — Node.js 3D birthday universe & telemetry
+router.post('/chapter1/celestial-manifest', async (req: Request, res: Response): Promise<void> => {
+  try {
+    const { birthdayId, recipientName } = req.body as {
+      birthdayId?: string;
+      recipientName?: string;
+    };
+
+    const manifest = await chapter1NodeEngine.getManifest(
+      recipientName || 'Birthday Legend',
+      birthdayId
+    );
+
+    res.json({
+      success: true,
+      manifest,
+    });
+  } catch (err: unknown) {
+    const msg = err instanceof Error ? err.message : 'Failed to generate Chapter 1 manifest';
+    res.status(500).json({ success: false, error: msg });
+  }
+});
+
+// POST /api/chapter1/wish-spark — Persist Chapter 1 3D star catches & gift unseal
+router.post('/chapter1/wish-spark', async (req: Request, res: Response): Promise<void> => {
+  try {
+    const { birthdayId, recipientName, eventType } = req.body as {
+      birthdayId?: string;
+      recipientName?: string;
+      eventType?: 'star_catch' | 'unlock_seal' | 'firework_burst';
+    };
+
+    const safeEvent =
+      eventType === 'star_catch' || eventType === 'unlock_seal' || eventType === 'firework_burst'
+        ? eventType
+        : 'firework_burst';
+
+    const telemetry = await chapter1NodeEngine.recordSpark({
+      birthdayId,
+      recipientName: recipientName || 'Birthday Legend',
+      eventType: safeEvent,
+    });
+
+    res.json({
+      success: true,
+      telemetry,
+    });
+  } catch (err: unknown) {
+    const msg = err instanceof Error ? err.message : 'Failed to record Chapter 1 spark';
+    res.status(500).json({ success: false, error: msg });
   }
 });
 

@@ -5,6 +5,7 @@ import { birthdayApi } from '../../services/birthdayApi';
 import { globalAudio } from '../../utils/audioManager';
 import { HeaderControls } from '../shared/HeaderControls';
 import { Disclaimer } from './Disclaimer';
+import { StarPortraitReveal } from './StarPortraitReveal';
 import { ChapterOne } from './ChapterOne';
 import { ChapterTwo } from './ChapterTwo';
 import { ChapterThree } from './ChapterThree';
@@ -27,11 +28,14 @@ export const BirthdayExperience: React.FC<BirthdayExperienceProps> = ({
   const [config, setConfig] = useState<BirthdayConfig | null>(draftConfig || null);
   const [isLoading, setIsLoading] = useState<boolean>(!draftConfig);
   const [error, setError] = useState<string | null>(null);
-  const [currentChapter, setCurrentChapter] = useState<number>(0); // 0 = disclaimer, 1..6
+  const [currentChapter, setCurrentChapter] = useState<number>(
+    draftConfig?.starIntro?.photoUrl ? -1 : 0
+  ); // -1 = Star Portrait Intro, 0 = legacy disclaimer, 1..6 = chapters
 
   const fetchConfig = async () => {
     if (draftConfig) {
       setConfig(draftConfig);
+      setCurrentChapter(draftConfig.starIntro?.photoUrl ? -1 : 0);
       if (draftConfig.globalSounds) {
         globalAudio.setSounds(draftConfig.globalSounds);
       }
@@ -51,6 +55,7 @@ export const BirthdayExperience: React.FC<BirthdayExperienceProps> = ({
     try {
       const data = await birthdayApi.getBirthday(birthdayId);
       setConfig(data);
+      setCurrentChapter(data.starIntro?.photoUrl ? -1 : 0);
       if (data.globalSounds) {
         globalAudio.setSounds(data.globalSounds);
       }
@@ -136,11 +141,40 @@ export const BirthdayExperience: React.FC<BirthdayExperienceProps> = ({
 
   return (
     <div className="relative min-h-screen w-full bg-black text-white overflow-x-clip selection:bg-purple-500/30 selection:text-purple-200">
-      {/* Header controls (mute, progress) */}
-      <HeaderControls currentChapter={currentChapter} totalChapters={6} />
+      {/* Header controls (mute, progress) — hidden during full-screen Star Intro */}
+      {currentChapter >= 0 && (
+        <HeaderControls
+          currentChapter={currentChapter}
+          totalChapters={6}
+          onReplayIntro={
+            config.starIntro?.photoUrl ? () => setCurrentChapter(-1) : undefined
+          }
+        />
+      )}
 
       <main className="relative z-10 w-full min-h-screen">
         <AnimatePresence mode="wait">
+          {currentChapter === -1 && config.starIntro?.photoUrl && (
+            <motion.div
+              key="star-portrait-intro"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.5 }}
+            >
+              <StarPortraitReveal
+                recipientName={config.starIntro.recipientName || config.recipientName}
+                photoUrl={config.starIntro.photoUrl}
+                title={config.starIntro.title}
+                subtitle={config.starIntro.subtitle}
+                introMusicUrl={config.starIntro.introMusicUrl}
+                titleRevealSoundUrl={config.starIntro.titleRevealSoundUrl}
+                autoStart={Boolean(draftConfig)}
+                onComplete={() => setCurrentChapter(1)}
+              />
+            </motion.div>
+          )}
+
           {currentChapter === 0 && (
             <motion.div
               key="disclaimer"
@@ -243,7 +277,7 @@ export const BirthdayExperience: React.FC<BirthdayExperienceProps> = ({
                 recipientName={config.recipientName}
                 senderName={config.senderName}
                 thankYouMessage={config.thankYouMessage}
-                onReplay={() => setCurrentChapter(1)}
+                onReplay={() => setCurrentChapter(config.starIntro?.photoUrl ? -1 : 1)}
                 onCreateForSomeone={handleCreateForSomeone}
               />
             </motion.div>
